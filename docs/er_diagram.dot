@@ -1,0 +1,33 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor="white", fontname="Helvetica", nodesep=0.4, ranksep=0.7, pad=0.3];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [color="#666666", arrowhead=crow, arrowtail=tee, dir=both, fontname="Helvetica", fontsize=9];
+
+  city [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#257de0"><font color="white"><b>CITY</b></font></td></tr><tr><td align="left"><u>city_id</u> PK</td></tr><tr><td align="left">name</td></tr><tr><td align="left">state</td></tr></table>>];
+  theatre [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#257de0"><font color="white"><b>THEATRE</b></font></td></tr><tr><td align="left"><u>theatre_id</u> PK</td></tr><tr><td align="left">name</td></tr><tr><td align="left">city_id FK</td></tr><tr><td align="left">address</td></tr></table>>];
+  screen [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#257de0"><font color="white"><b>SCREEN</b></font></td></tr><tr><td align="left"><u>screen_id</u> PK</td></tr><tr><td align="left">theatre_id FK</td></tr><tr><td align="left">screen_no</td></tr><tr><td align="left">screen_type</td></tr></table>>];
+  seat_category [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#257de0"><font color="white"><b>SEAT_CATEGORY</b></font></td></tr><tr><td align="left"><u>category</u> PK</td></tr><tr><td align="left">multiplier</td></tr></table>>];
+  seat [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#257de0"><font color="white"><b>SEAT</b></font></td></tr><tr><td align="left"><u>seat_id</u> PK</td></tr><tr><td align="left">screen_id FK</td></tr><tr><td align="left">row_label, seat_no</td></tr><tr><td align="left">category FK</td></tr></table>>];
+  movie [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#00b894"><font color="white"><b>MOVIE</b></font></td></tr><tr><td align="left"><u>movie_id</u> PK</td></tr><tr><td align="left">title, language</td></tr><tr><td align="left">duration_min</td></tr><tr><td align="left">certificate</td></tr><tr><td align="left">release_date</td></tr></table>>];
+  genre [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#00b894"><font color="white"><b>GENRE</b></font></td></tr><tr><td align="left"><u>genre_id</u> PK</td></tr><tr><td align="left">name</td></tr></table>>];
+  movie_genre [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#00b894"><font color="white"><b>MOVIE_GENRE</b></font></td></tr><tr><td align="left"><u>movie_id</u> PK, FK</td></tr><tr><td align="left"><u>genre_id</u> PK, FK</td></tr></table>>];
+  show [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#00b894"><font color="white"><b>SHOW</b></font></td></tr><tr><td align="left"><u>show_id</u> PK</td></tr><tr><td align="left">movie_id FK</td></tr><tr><td align="left">screen_id FK</td></tr><tr><td align="left">show_start</td></tr><tr><td align="left">base_price</td></tr></table>>];
+  customer [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#f47230"><font color="white"><b>CUSTOMER</b></font></td></tr><tr><td align="left"><u>customer_id</u> PK</td></tr><tr><td align="left">name, email (unique)</td></tr><tr><td align="left">phone</td></tr><tr><td align="left">city_id FK</td></tr><tr><td align="left">joined_on</td></tr></table>>];
+  booking [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#f47230"><font color="white"><b>BOOKING</b></font></td></tr><tr><td align="left"><u>booking_id</u> PK</td></tr><tr><td align="left">customer_id FK</td></tr><tr><td align="left">show_id FK</td></tr><tr><td align="left">booked_at</td></tr><tr><td align="left">status</td></tr></table>>];
+  booking_seat [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#f47230"><font color="white"><b>BOOKING_SEAT</b></font></td></tr><tr><td align="left"><u>show_id</u> PK, FK</td></tr><tr><td align="left"><u>seat_id</u> PK, FK</td></tr><tr><td align="left">booking_id FK</td></tr><tr><td align="left">price</td></tr></table>>];
+  payment [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#f47230"><font color="white"><b>PAYMENT</b></font></td></tr><tr><td align="left"><u>payment_id</u> PK</td></tr><tr><td align="left">booking_id FK (unique)</td></tr><tr><td align="left">amount, method</td></tr><tr><td align="left">paid_at, status</td></tr></table>>];
+
+  city -> theatre [label="has"];
+  city -> customer [label="lives in"];
+  theatre -> screen [label="has"];
+  screen -> seat [label="has"];
+  seat_category -> seat [label="prices"];
+  screen -> show [label="hosts"];
+  movie -> show [label="played in"];
+  movie -> movie_genre; genre -> movie_genre;
+  customer -> booking [label="makes"];
+  show -> booking [label="for"];
+  booking -> booking_seat [label="contains"];
+  seat -> booking_seat [label="sold as"];
+  booking -> payment [label="paid by", arrowhead=tee];
+}

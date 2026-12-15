@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <form class="inline" method="get">
+    <label>City <select name="city">{% for c in cities %}<option value="{{ c.city_id }}" {% if c.city_id == city %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+    <label>Date <input type="date" name="date" value="{{ day }}" min="2026-11-01" max="2026-11-30"></label>
+    <button>Show movies</button>
+  </form>
+  <p class="muted">Sample data covers 1–30 November 2026.</p>
+</div>
+{% for (title, lang, cert, mins), shows in movies.items() %}
+<div class="card">
+  <b style="font-size:18px">{{ title }}</b> <span class="muted">· {{ lang }} · {{ cert }} · {{ mins }} min</span>
+  {% set ns = namespace(th='') %}
+  {% for s in shows %}
+    {% if s.theatre != ns.th %}{% set ns.th = s.theatre %}<div class="muted" style="margin-top:10px">{{ s.theatre }}</div>{% endif %}
+    <a class="chip" href="/show/{{ s.show_id }}">{{ s.at }} <small>{{ s.screen_type }} · {{ s.free }} free</small></a>
+  {% endfor %}
+</div>
+{% else %}<div class="card">No shows for this city and date.</div>{% endfor %}
+{% endblock %}

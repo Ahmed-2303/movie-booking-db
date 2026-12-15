@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <form class="inline" method="get"><label>Email <input name="email" value="{{ email }}" size="34"></label><button>Find my bookings</button></form>
+  <p class="muted">Try a sample customer, e.g. the email of any row in the customer table.</p>
+</div>
+{% if email %}
+<div class="card">
+  <table>
+    <tr><th>#</th><th>Movie</th><th>Theatre</th><th>Show</th><th>Seats</th><th>Paid</th><th>Status</th><th></th></tr>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.booking_id }}</td><td>{{ b.title }}</td><td>{{ b.theatre }}</td><td>{{ b.show_time }}</td>
+      <td>{{ b.seats or '—' }}</td><td>Rs. {{ '%.0f' % b.amount }} ({{ b.method }}, {{ b.pay_status }})</td><td>{{ b.status }}</td>
+      <td>{% if b.status == 'CONFIRMED' %}<form method="post" action="/cancel/{{ b.booking_id }}"><input type="hidden" name="email" value="{{ email }}"><button class="danger">Cancel</button></form>{% endif %}</td>
+    </tr>
+    {% else %}<tr><td colspan="8">No bookings for this email.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

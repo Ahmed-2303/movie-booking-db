@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <form class="inline" method="get"><label>Analysis query
+    <select name="q" onchange="this.form.submit()">{% for qid, title, sql in queries %}<option value="{{ qid }}" {% if qid == pick %}selected{% endif %}>{{ qid }}: {{ title }}</option>{% endfor %}</select></label>
+  </form>
+</div>
+{% if results %}
+<div class="card">
+  <b>{{ results.id }}: {{ results.title }}</b> <span class="muted">({{ results.rows|length }} rows)</span>
+  <table style="margin-top:10px"><tr>{% for c in results.cols %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for r in results.rows[:40] %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table>
+  <details style="margin-top:12px"><summary class="muted">Show SQL</summary><pre>{{ results.sql }}</pre></details>
+</div>
+{% endif %}
+{% endblock %}

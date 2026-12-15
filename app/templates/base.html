@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineBook</title>
+<style>
+  :root { --ink:#191919; --muted:#666; --line:#e3e3e3; --brand:#257de0; --accent:#f47230; --bg:#f7f7f8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#111827; color:#fff; padding:14px 28px; display:flex; gap:28px; align-items:center; }
+  header b { font-size:20px; } header a { color:#cbd5e1; text-decoration:none; } header a:hover { color:#fff; }
+  main { max-width:1050px; margin:24px auto; padding:0 20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .chip { display:inline-block; border:1px solid var(--brand); color:var(--brand); border-radius:8px; padding:6px 12px; margin:4px 6px 0 0; text-decoration:none; font-size:14px; }
+  .chip:hover { background:var(--brand); color:#fff; }
+  .chip small { color:var(--muted); }
+  .flash { background:#e8f4ea; border:1px solid #9ed1a8; padding:10px 14px; border-radius:8px; margin-bottom:14px; }
+  form.inline { display:flex; gap:10px; align-items:end; flex-wrap:wrap; }
+  label { font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  input, select, button { font:inherit; padding:7px 10px; border:1px solid #ccc; border-radius:7px; }
+  button { background:var(--brand); color:#fff; border-color:var(--brand); cursor:pointer; }
+  button.danger { background:#fff; color:#c0392b; border-color:#c0392b; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+  th { background:#f1f3f5; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; font-size:12.5px; }
+  .screen { text-align:center; color:var(--muted); font-size:12px; letter-spacing:4px; border-top:4px solid #bbb; border-radius:50% 50% 0 0/12px 12px 0 0; padding-top:6px; margin-top:12px; }
+  .seatrow { display:flex; align-items:center; gap:5px; margin:4px 0; justify-content:center; }
+  .seatrow .lbl { width:22px; color:var(--muted); font-size:12px; }
+  .seat input { display:none; }
+  .seat span { display:inline-block; width:26px; height:24px; border-radius:5px 5px 3px 3px; border:1px solid #9cc3ee; background:#fff; font-size:10px; text-align:center; line-height:22px; cursor:pointer; }
+  .seat.Gold span { border-color:#f2a600; } .seat.Recliner span { border-color:#00b894; width:34px; }
+  .seat input:checked + span { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .seat.taken span { background:#d6d6d6; border-color:#d6d6d6; color:#999; cursor:not-allowed; }
+  .legend span { margin-right:14px; font-size:13px; }
+</style>
+</head>
+<body>
+<header><b>🎬 CineBook</b><a href="/">Shows</a><a href="/my-bookings">My bookings</a><a href="/reports">Reports</a></header>
+<main>
+  {% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>
